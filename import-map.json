@@ -1,0 +1,5 @@
+{
+  "imports": {
+    "Game/": "./assets/scripts/"
+  }
+}

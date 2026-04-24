@@ -1,0 +1,97 @@
+{
+  "ver": "2.3.14",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "3fa8985a-1157-4a59-b345-c74534d0b985",
+  "files": [],
+  "subMetas": {
+    "24045": {
+      "importer": "gltf-material",
+      "uuid": "3fa8985a-1157-4a59-b345-c74534d0b985@24045",
+      "displayName": "",
+      "id": "24045",
+      "name": "standardSurface2.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "28977": {
+      "importer": "gltf-scene",
+      "uuid": "3fa8985a-1157-4a59-b345-c74534d0b985@28977",
+      "displayName": "",
+      "id": "28977",
+      "name": "DiceDet.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "e12f6": {
+      "importer": "gltf-mesh",
+      "uuid": "3fa8985a-1157-4a59-b345-c74534d0b985@e12f6",
+      "displayName": "",
+      "id": "e12f6",
+      "name": "material1.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 636
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "fbx": {
+      "smartMaterialEnabled": true
+    },
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "3fa8985a-1157-4a59-b345-c74534d0b985@e12f6"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [
+        "3fa8985a-1157-4a59-b345-c74534d0b985@24045"
+      ],
+      "scenes": [
+        "3fa8985a-1157-4a59-b345-c74534d0b985@28977"
+      ]
+    },
+    "promoteSingleRootNode": true
+  }
+}

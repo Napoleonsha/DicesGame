@@ -1,0 +1,160 @@
+CCEffect %{
+  techniques:
+  - name: opaque
+    passes:
+    - vert: outline-vs:vert
+      frag: outline-fs:frag
+      rasterizerState: { cullMode: front }
+      depthStencilState: { depthTest: true, depthWrite: true }
+      properties:
+        lineWidth:    { value: 10, target: outlineParams.x }
+        outlineColor:  { value: [0, 0, 0, 1], linear: true, editor: { type: color } }
+
+    - vert: dice-vs:vert
+      frag: dice-fs:frag
+      properties:
+        texSides:       { value: white }
+        texEdges:       { value: white }
+        texDots:         { value: white }
+        texDecal:       { value: white }
+        sideColor:      { value: [1, 1, 1, 1], editor: { type: color } }
+        edgeColor:      { value: [1, 1, 1, 1], editor: { type: color } }
+        decalColor:     { value: [1, 1, 1, 1], editor: { type: color } }
+        excludeColor:   { value: [1, 0, 1, 1], editor: {  } }
+        shadowStep:       { value: 0.2, target: toonParams.x, editor: { slide: true, range: [0, 1, 0.01] } }
+        shadowSmooth:    { value: 0.1, target: toonParams.y, editor: { slide: true, range: [0, 0.5, 0.001] } }
+        specularStep:   { value: 0.01, target: toonParams.z, editor: { slide: true, range: [0, 1, 0.01] } }
+        specularSmooth: { value: 0.017, target: toonParams.w, editor: { slide: true, range: [0, 0.1, 0.001] } }
+        edgeSmoothness: { value: 0.35, editor: { slide: true, range: [0.01, 0.35, 0.01] } }
+        decalUVParams:  { value: [0, 0, 1, 1] } 
+        stopProgress:   { value: 0.0, editor: { slide: true, range: [0, 1, 0.01] } }
+}%
+
+CCProgram outline-vs %{
+  precision highp float;
+  #include <builtin/uniforms/cc-local>
+  #include <builtin/uniforms/cc-global>
+
+  in vec3 a_position;
+
+  uniform OutlineVert { 
+    vec4 outlineParams; 
+  };
+
+  vec4 vert () {
+    vec4 pos = vec4(a_position, 1.0);
+
+    vec3 direction = normalize(a_position.xyz);
+
+    pos.xyz += direction * outlineParams.x * 0.001;
+
+    return cc_matProj * cc_matView * cc_matWorld * pos;
+  }
+}%
+
+CCProgram outline-fs %{
+  precision highp float;
+
+  uniform OutlineFrag { 
+    vec4 outlineColor; 
+  };
+
+  vec4 frag () { 
+    return vec4(outlineColor.rgb, 1.0); 
+  }
+}%
+
+CCProgram dice-vs %{
+  precision highp float;
+  #include <builtin/uniforms/cc-local>
+  #include <builtin/uniforms/cc-global>
+  in vec3 a_position;
+  in vec2 a_texCoord;
+  in vec3 a_normal;
+  in vec4 a_color;
+  out vec2 v_uv;
+  out vec3 v_normal;
+  out vec3 v_viewDir;
+  out vec4 v_color;
+  vec4 vert () {
+    v_uv = a_texCoord;
+    v_color = a_color;
+    v_normal = (cc_matWorldIT * vec4(a_normal, 0.0)).xyz;
+    vec3 worldPos = (cc_matWorld * vec4(a_position, 1.0)).xyz;
+    v_viewDir = cc_cameraPos.xyz - worldPos;
+    return cc_matProj * cc_matView * cc_matWorld * vec4(a_position, 1.0);
+  }
+}%
+
+CCProgram dice-fs %{
+  precision highp float;
+  #include <builtin/uniforms/cc-global>
+  #include <common/common-define>
+  in vec2 v_uv;
+  in vec3 v_normal;
+  in vec3 v_viewDir;
+  in vec4 v_color; 
+  uniform sampler2D texSides;
+  uniform sampler2D texEdges;
+  uniform sampler2D texDots;
+  uniform sampler2D texDecal;
+  
+  uniform DiceConstants {
+    vec4 sideColor;
+    vec4 edgeColor;
+    vec4 decalColor;
+    vec4 excludeColor;
+    vec4 toonParams;
+    vec4 decalUVParams;
+    float stopProgress;
+    float edgeSmoothness;
+  };
+
+  float isSameColorSmooth(vec3 c1, vec3 c2) {
+    float d = distance(c1, c2);
+    return 1.0 - smoothstep(0.0, edgeSmoothness, d);
+  }
+
+  vec4 frag () {
+    vec3 N = normalize(v_normal);
+    vec3 L = normalize(-cc_mainLitDir.xyz); 
+    vec3 V = normalize(v_viewDir);
+    vec3 H = normalize(L + V);
+
+    float vertexIntensity = dot(v_color.rgb, vec3(0.333)); 
+    float edgeMask = 1.0 - smoothstep(0.0, edgeSmoothness, vertexIntensity);
+    float isExcluded = isSameColorSmooth(v_color.rgb, excludeColor.rgb);
+
+    float hideDotsFactor = (1.0 - edgeMask) * (1.0 - isExcluded) * stopProgress;
+    vec3 dotsColor = texture(texDots, v_uv).rgb;
+    vec3 finalDots = mix(dotsColor, vec3(1.0), hideDotsFactor);
+
+    vec3 baseLayer = mix(
+      texture(texSides, v_uv).rgb * finalDots * sideColor.rgb, 
+      texture(texEdges, v_uv).rgb * edgeColor.rgb, 
+      edgeMask
+    );
+    
+    vec2 dUV = v_uv * decalUVParams.zw + decalUVParams.xy;
+    vec4 decalTex = texture(texDecal, dUV);
+    
+    // Применяем назначенный цвет к текстуре декали
+    vec3 coloredDecal = decalTex.rgb * decalColor.rgb;
+    
+    // Видимость декали с учетом маски ребер, исключенного цвета и прогресса
+    float decalVis = (1.0 - edgeMask) * (1.0 - isExcluded) * decalTex.a * stopProgress;
+    
+    vec3 albedo = mix(baseLayer, coloredDecal, decalVis);
+
+    float NoL = dot(N, L); 
+    float lightIntensity = NoL * 0.5 + 0.5;
+    float shade = smoothstep(toonParams.x - toonParams.y, toonParams.x + toonParams.y, lightIntensity);
+    vec3 lightEffect = mix(cc_mainLitColor.rgb * 0.3, cc_mainLitColor.rgb, shade);
+
+    float NoH = max(dot(N, H), 0.0);
+    float specMask = smoothstep(1.0 - toonParams.z - toonParams.w, 1.0 - toonParams.z, NoH);
+    vec3 specularEffect = specMask * cc_mainLitColor.rgb * shade;
+
+    return vec4((albedo * lightEffect) + specularEffect, 1.0);
+  }
+}%

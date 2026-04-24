@@ -1,0 +1,128 @@
+{
+  "ver": "2.3.14",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "5d056d45-665c-4e7c-90a0-e82a0356b103",
+  "files": [],
+  "subMetas": {
+    "78461": {
+      "importer": "gltf-material",
+      "uuid": "5d056d45-665c-4e7c-90a0-e82a0356b103@78461",
+      "displayName": "",
+      "id": "78461",
+      "name": "dice_6_material.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "c6e33": {
+      "importer": "gltf-mesh",
+      "uuid": "5d056d45-665c-4e7c-90a0-e82a0356b103@c6e33",
+      "displayName": "",
+      "id": "c6e33",
+      "name": "Cube.002.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 108
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "7d6ab": {
+      "importer": "texture",
+      "uuid": "5d056d45-665c-4e7c-90a0-e82a0356b103@7d6ab",
+      "displayName": "",
+      "id": "7d6ab",
+      "name": "base_color_texture.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "6af2cc37-9e63-4b39-81bf-82b402875d83"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "e7fc9": {
+      "importer": "gltf-scene",
+      "uuid": "5d056d45-665c-4e7c-90a0-e82a0356b103@e7fc9",
+      "displayName": "",
+      "id": "e7fc9",
+      "name": "dice_6.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [
+      {
+        "name": "base_color_texture",
+        "remap": "6af2cc37-9e63-4b39-81bf-82b402875d83",
+        "uri": "db://assets/textures/dice_6_white.png"
+      }
+    ],
+    "fbx": {
+      "smartMaterialEnabled": true
+    },
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "5d056d45-665c-4e7c-90a0-e82a0356b103@c6e33"
+      ],
+      "skeletons": [],
+      "textures": [
+        "5d056d45-665c-4e7c-90a0-e82a0356b103@7d6ab"
+      ],
+      "materials": [
+        "5d056d45-665c-4e7c-90a0-e82a0356b103@78461"
+      ],
+      "scenes": [
+        "5d056d45-665c-4e7c-90a0-e82a0356b103@e7fc9"
+      ]
+    },
+    "promoteSingleRootNode": true
+  }
+}

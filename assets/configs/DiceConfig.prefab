@@ -1,0 +1,331 @@
+[
+  {
+    "__type__": "cc.Prefab",
+    "_name": "DiceConfig",
+    "_objFlags": 0,
+    "__editorExtras__": {},
+    "_native": "",
+    "data": {
+      "__id__": 1
+    },
+    "optimizationPolicy": 0,
+    "persistent": false
+  },
+  {
+    "__type__": "cc.Node",
+    "_name": "DiceConfig",
+    "_objFlags": 0,
+    "__editorExtras__": {},
+    "_parent": null,
+    "_children": [],
+    "_active": true,
+    "_components": [
+      {
+        "__id__": 2
+      }
+    ],
+    "_prefab": {
+      "__id__": 20
+    },
+    "_lpos": {
+      "__type__": "cc.Vec3",
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "_lrot": {
+      "__type__": "cc.Quat",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "w": 1
+    },
+    "_lscale": {
+      "__type__": "cc.Vec3",
+      "x": 1,
+      "y": 1,
+      "z": 1
+    },
+    "_mobility": 0,
+    "_layer": 1073741824,
+    "_euler": {
+      "__type__": "cc.Vec3",
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "_id": ""
+  },
+  {
+    "__type__": "eb85aEH0fFFQb+j8YyhO+aR",
+    "_name": "",
+    "_objFlags": 0,
+    "__editorExtras__": {},
+    "node": {
+      "__id__": 1
+    },
+    "_enabled": true,
+    "__prefab": {
+      "__id__": 3
+    },
+    "diceBasePrefab": {
+      "__uuid__": "0d5d335f-9dd9-4a25-bb90-d75e1d4c0285",
+      "__expectedType__": "cc.Prefab"
+    },
+    "prefixes": [
+      {
+        "__id__": 4
+      },
+      {
+        "__id__": 5
+      },
+      {
+        "__id__": 6
+      },
+      {
+        "__id__": 7
+      },
+      {
+        "__id__": 8
+      },
+      {
+        "__id__": 9
+      },
+      {
+        "__id__": 10
+      }
+    ],
+    "bases": [
+      {
+        "__id__": 11
+      },
+      {
+        "__id__": 12
+      },
+      {
+        "__id__": 13
+      },
+      {
+        "__id__": 14
+      }
+    ],
+    "suffixes": [
+      {
+        "__id__": 15
+      },
+      {
+        "__id__": 16
+      },
+      {
+        "__id__": 17
+      },
+      {
+        "__id__": 18
+      },
+      {
+        "__id__": 19
+      }
+    ],
+    "_id": ""
+  },
+  {
+    "__type__": "cc.CompPrefabInfo",
+    "fileId": "df2Cdxh/ZCKZFkMIu6IHCe"
+  },
+  {
+    "__type__": "DicePrefixMeta",
+    "type": "empty_prefix",
+    "name": "",
+    "color": {
+      "__type__": "cc.Color",
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 255
+    },
+    "texture": null
+  },
+  {
+    "__type__": "DicePrefixMeta",
+    "type": "even",
+    "name": "Чётный",
+    "color": {
+      "__type__": "cc.Color",
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 255
+    },
+    "texture": {
+      "__uuid__": "3819438f-db0c-449e-9c6f-2195f82052cf@6c48a",
+      "__expectedType__": "cc.Texture2D"
+    }
+  },
+  {
+    "__type__": "DicePrefixMeta",
+    "type": "odd",
+    "name": "Нечётный",
+    "color": {
+      "__type__": "cc.Color",
+      "r": 148,
+      "g": 148,
+      "b": 148,
+      "a": 255
+    },
+    "texture": {
+      "__uuid__": "3819438f-db0c-449e-9c6f-2195f82052cf@6c48a",
+      "__expectedType__": "cc.Texture2D"
+    }
+  },
+  {
+    "__type__": "DicePrefixMeta",
+    "type": "crooked",
+    "name": "Шулерский",
+    "color": {
+      "__type__": "cc.Color",
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 255
+    },
+    "texture": {
+      "__uuid__": "ae041eb3-2b37-4ad8-83e7-e23819ea8ab1@6c48a",
+      "__expectedType__": "cc.Texture2D"
+    }
+  },
+  {
+    "__type__": "DicePrefixMeta",
+    "type": "demonic",
+    "name": "Демонический",
+    "color": {
+      "__type__": "cc.Color",
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 255
+    },
+    "texture": {
+      "__uuid__": "faea1cf1-cf64-4336-8901-16923a5f7c30@6c48a",
+      "__expectedType__": "cc.Texture2D"
+    }
+  },
+  {
+    "__type__": "DicePrefixMeta",
+    "type": "bloody",
+    "name": "Кровавый",
+    "color": {
+      "__type__": "cc.Color",
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 255
+    },
+    "texture": {
+      "__uuid__": "260dd4a2-f1f1-4872-834e-a4c2ecd25775@6c48a",
+      "__expectedType__": "cc.Texture2D"
+    }
+  },
+  {
+    "__type__": "DicePrefixMeta",
+    "type": "plague",
+    "name": "Чумной",
+    "color": {
+      "__type__": "cc.Color",
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 255
+    },
+    "texture": {
+      "__uuid__": "73002cd0-f128-4f2d-8d82-d0805369ef93@6c48a",
+      "__expectedType__": "cc.Texture2D"
+    }
+  },
+  {
+    "__type__": "DiceBaseMeta",
+    "type": "normal",
+    "name": "Игральная",
+    "texture": null
+  },
+  {
+    "__type__": "DiceBaseMeta",
+    "type": "golden",
+    "name": "Золотая",
+    "texture": {
+      "__uuid__": "7eb4675f-65d2-4466-a478-36a2c15a5171@6c48a",
+      "__expectedType__": "cc.Texture2D"
+    }
+  },
+  {
+    "__type__": "DiceBaseMeta",
+    "type": "ruby",
+    "name": "Рубиновая",
+    "texture": {
+      "__uuid__": "15cbdd0a-787f-4b2b-b75f-111301ddf54d@6c48a",
+      "__expectedType__": "cc.Texture2D"
+    }
+  },
+  {
+    "__type__": "DiceBaseMeta",
+    "type": "loa",
+    "name": "Лоа",
+    "texture": {
+      "__uuid__": "95514cef-f83e-4046-836b-71140c7a4349@6c48a",
+      "__expectedType__": "cc.Texture2D"
+    }
+  },
+  {
+    "__type__": "DiceSuffixMeta",
+    "type": "empty_suffix",
+    "name": "",
+    "texture": null
+  },
+  {
+    "__type__": "DiceSuffixMeta",
+    "type": "anchor",
+    "name": "Якоря",
+    "texture": {
+      "__uuid__": "76343736-54a2-4105-a0af-6d3bab92aa64@6c48a",
+      "__expectedType__": "cc.Texture2D"
+    }
+  },
+  {
+    "__type__": "DiceSuffixMeta",
+    "type": "carpenter",
+    "name": "Плотника",
+    "texture": {
+      "__uuid__": "5420f93a-6734-479e-9a8d-48a2df401256@6c48a",
+      "__expectedType__": "cc.Texture2D"
+    }
+  },
+  {
+    "__type__": "DiceSuffixMeta",
+    "type": "navigator",
+    "name": "Штурмана",
+    "texture": {
+      "__uuid__": "c09bea5a-0910-4be7-a4c6-8a58c38e8a0f@6c48a",
+      "__expectedType__": "cc.Texture2D"
+    }
+  },
+  {
+    "__type__": "DiceSuffixMeta",
+    "type": "gunner",
+    "name": "Канонира",
+    "texture": {
+      "__uuid__": "532c37eb-9d76-4d76-be4c-9f488aae31cc@6c48a",
+      "__expectedType__": "cc.Texture2D"
+    }
+  },
+  {
+    "__type__": "cc.PrefabInfo",
+    "root": {
+      "__id__": 1
+    },
+    "asset": {
+      "__id__": 0
+    },
+    "fileId": "ca540yqmRAfofpA+KJiXN+",
+    "instance": null,
+    "targetOverrides": null
+  }
+]
